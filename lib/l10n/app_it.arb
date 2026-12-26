@@ -1,0 +1,231 @@
+{
+  "appTitle": "HYKOIUU",
+  "allTypes": "Tutti i tipi",
+  "upNext": "Prossimo",
+  "videoViews": "{count, plural, =0{Nessuna visualizzazione} =1{1 visualizzazione} other{{count} visualizzazioni}} • {date}",
+  "@videoViews": {
+    "placeholders": {
+      "count": {},
+      "date": {}
+    }
+  },
+  "monthsAgo": "{count, plural, =0{Questo mese} =1{1 mese fa} other{{count} mesi fa}}",
+  "@monthsAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "yearsAgo": "{count, plural, =0{Quest'anno} =1{1 anno fa} other{{count} anni fa}}",
+  "@yearsAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "daysAgo": "{count, plural, =0{Oggi} =1{1 giorno fa} other{{count} giorni fa}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "weeksAgo": "{count, plural, =0{Questa settimana} =1{1 settimana fa} other{{count} settimane fa}}",
+  "@weeksAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "hoursAgo": "{count, plural, =0{Adesso} =1{1 ora fa} other{{count} ore fa}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "minutesAgo": "{count, plural, =0{Adesso} =1{1 minuto fa} other{{count} minuti fa}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "justNow": "Adesso",
+  "showMore": "Mostra di più",
+  "showLess": "Mostra meno",
+  "dislike": "Non mi piace",
+  "favorite": "Preferito",
+  "tenThousand": "mila",
+  "home": "Home",
+  "community": "Community",
+  "profile": "Profilo",
+  "login": "Accedi",
+  "invalidUsernameOrPassword": "Nome utente o password non validi",
+  "username": "Nome utente",
+  "usernameOrEmail": "Nome utente o email",
+  "enterUsernameOrEmail": "Inserisci il nome utente o l'email",
+  "enterUsername": "Inserisci il nome utente",
+  "password": "Password",
+  "enterPassword": "Inserisci la password",
+  "dontHaveAnAccount": "Non hai un account? Registrati",
+  "forgotPassword": "Password dimenticata?",
+  "myProfile": "Il mio profilo",
+  "privacyPolicy": "Informativa sulla privacy",
+  "myPosts": "I miei post",
+  "myFavorites": "I miei preferiti",
+  "language": "Lingua",
+  "editProfile": "Modifica profilo",
+  "selectLanguage": "Seleziona lingua",
+  "logout": "Esci",
+  "logoutConfirmation": "Sei sicuro di voler uscire?",
+  "cancel": "Annulla",
+  "confirmLogout": "Esci",
+  "easy": "Facile",
+  "medium": "Medio",
+  "hard": "Difficile",
+  "ultimate": "Estremo",
+  "invalidEmail": "Indirizzo email non valido",
+  "register": "Registrati",
+  "registrationSuccessful": "Registrazione completata",
+  "codeSent": "Codice di verifica inviato",
+  "email": "Email",
+  "enterValidEmail": "Inserisci un indirizzo email valido",
+  "passwordTooShort": "La password deve contenere almeno 6 caratteri",
+  "passwordLengthError": "La password deve contenere da 6 a 20 caratteri",
+  "passwordInvalidChars": "La password può contenere solo lettere, numeri e !@#$%^&*()-+=._",
+  "verificationCode": "Codice di verifica",
+  "enterVerificationCode": "Inserisci il codice di verifica",
+  "sendVerificationCode": "Invia codice",
+  "agreement": "Registrandoti, accetti la nostra ",
+  "createPost": "Crea post",
+  "publish": "Pubblica",
+  "title": "Titolo",
+  "content": "Contenuto",
+  "deletePost": "Elimina post",
+  "deletePostConfirmation": "Sei sicuro di voler eliminare questo post?",
+  "delete": "Elimina",
+  "comments": "Commenti",
+  "privacyPolicyContent": "La presente Informativa sulla privacy descrive le nostre politiche e procedure relative alla raccolta, all'uso e alla divulgazione delle tue informazioni quando utilizzi il Servizio e ti informa sui tuoi diritti in materia di privacy e su come la legge ti protegge. Utilizziamo i tuoi dati personali per fornire e migliorare il Servizio. Utilizzando il Servizio, accetti la raccolta e l'uso delle informazioni in conformità con la presente Informativa sulla privacy.\n\n**Raccolta e uso delle informazioni**\n\n**Tipi di dati raccolti**\n*   **Dati personali:** Durante l'utilizzo del nostro Servizio, potremmo chiederti di fornirci determinate informazioni di identificazione personale che possono essere utilizzate per contattarti o identificarti. Le informazioni di identificazione personale possono includere, a titolo esemplificativo, ma non esaustivo: indirizzo email, nome utente e immagine del profilo.\n*   **Dati di utilizzo:** I dati di utilizzo vengono raccolti automaticamente durante l'utilizzo del Servizio. Possono includere informazioni quali l'indirizzo IP del tuo dispositivo, il tipo e la versione del browser, le pagine del nostro Servizio che visiti, l'ora e la data della tua visita, il tempo trascorso su tali pagine, identificatori univoci del dispositivo e altri dati diagnostici.\n*   **Contenuti generati dall'utente:** Raccogliamo i contenuti che crei sul nostro Servizio, inclusi i video e le immagini che carichi, i commenti che pubblichi, i Mi piace e i preferiti.\n\n**Uso dei tuoi dati personali**\nLa Società può utilizzare i dati personali per le seguenti finalità:\n*   Fornire e mantenere il nostro Servizio, incluso il monitoraggio dell'utilizzo del Servizio.\n*   Gestire il tuo account: gestire la tua registrazione come utente del Servizio.\n*   Contattarti: contattarti via email in merito ad aggiornamenti o comunicazioni informative relative alle funzionalità, ai prodotti o ai servizi forniti.\n*   Fornirti notizie, offerte speciali e informazioni generali su altri beni, servizi ed eventi che offriamo.\n*   Gestire le tue richieste: gestire e rispondere alle tue richieste.\n\n**Condivisione delle tue informazioni**\nNon vendiamo le tue informazioni personali. Possiamo condividere le tue informazioni con fornitori di servizi di terze parti che svolgono servizi per nostro conto, come servizi di hosting e analisi.",
+  "introduction": "Introduzione",
+  "replyingTo": "Rispondi a {username}",
+  "@replyingTo": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "postYourComment": "Pubblica il tuo commento",
+  "beTheFirstToComment": "Sii il primo a commentare",
+  "viewAllReplies": "Visualizza tutte le {count} risposte",
+  "@viewAllReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commentDetails": "{count} risposte",
+  "@commentDetails": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAComment": "Aggiungi un commento",
+  "replies": "Risposte",
+  "fileLimitExceeded": "Puoi selezionare al massimo {count} file.",
+  "@fileLimitExceeded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectPicturesFromAlbum": "Seleziona immagini dalla galleria",
+  "selectVideoFromAlbum": "Seleziona video dalla galleria",
+  "sportVideos": "Video sportivi",
+  "resetPassword": "Reimposta password",
+  "resetYourPassword": "Reimposta la tua password",
+  "resetPasswordInstruction": "Inserisci il tuo indirizzo email. Ti invieremo un codice di verifica per reimpostare la password.",
+  "newPassword": "Nuova password",
+  "confirmNewPassword": "Conferma nuova password",
+  "passwordsDoNotMatch": "Le due password non corrispondono",
+  "confirmReset": "Conferma reimpostazione",
+  "passwordResetSuccessLogin": "Password reimpostata. Effettua l'accesso.",
+  "usernameAndEmailMismatch": "Nome utente ed email non corrispondono",
+  "noRepliesYet": "Ancora nessuna risposta.",
+  "invitationCode": "Codice di invito",
+  "incorrectInvitationCode": "Codice di invito non corretto",
+  "invitationCodeInputHint": "Inserisci il codice di invito",
+  "invitationCodeTooltip": "Se hai acquistato altri prodotti, inserisci il codice di attivazione riportato sulla confezione del prodotto per vedere i relativi video tutorial.",
+  "invitationCodeRequired": "Inserisci il codice di invito",
+  "invitationCodeApplied": "Codice di invito applicato! Tutti i tipi di video sono ora sbloccati.",
+  "usernameAlreadyExists": "Il nome utente esiste già",
+  "usernameLengthError": "Il nome utente deve contenere da 2 a 20 caratteri",
+  "usernameInvalidChars": "Il nome utente può contenere solo lettere, numeri, trattini bassi o caratteri cinesi",
+  "emailAlreadyExists": "L'email è già in uso",
+  "pleaseRequestVerificationCodeFirst": "Richiedi prima il codice di verifica",
+  "invalidVerificationCode": "Codice di verifica non valido.",
+  "videoLoadError": "Impossibile caricare i video, riprova",
+  "noPostsYet": "Ancora nessun post. Sii il primo a pubblicare!",
+  "noVideosFound": "Nessun video trovato",
+  "error": "Errore",
+  "retry": "Riprova",
+  "deleteAccount": "Elimina account",
+  "deleteAccountConfirmation": "Sei sicuro di voler eliminare il tuo account? Questa azione è irreversibile e cancellerà tutti i tuoi dati.",
+  "confirmDeleteAccount": "Elimina account",
+  "defaultBio": "Questa persona è pigra e non ha lasciato nulla.",
+  "selectCastDevice": "Seleziona dispositivo di trasmissione",
+  "noCastDevicesFound": "Nessun dispositivo trovato, assicurati che telefono e TV siano sulla stessa rete Wi-Fi",
+  "castingTo": "Trasmissione su {deviceName}",
+  "@castingTo": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
+  "castFailed": "Trasmissione non riuscita: {error}",
+  "@castFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "enterNewPassword": "Inserisci la nuova password",
+  "enterConfirmPassword": "Conferma la nuova password",
+  "enterUsernameHint": "Inserisci il nome utente",
+  "enterUsernameOrEmailHint": "Inserisci nome utente o email",
+  "enterEmailHint": "Inserisci l'email",
+  "enterCodeHint": "Inserisci il codice di verifica",
+  "enterPasswordHint": "Inserisci la password",
+  "enterInvitationCodeHint": "Inserisci il codice di invito (facoltativo)",
+  "loginWelcomeTitle": "HYKOIUU",
+  "loginWelcomeSubtitle": "Iniziamo il viaggio per conoscere\nil calcio",
+  "noAccount": "Non hai un account? ",
+  "signUp": "Registrati",
+  "enterTitleHint": "Inserisci il titolo",
+  "enterContentHint": "Inserisci il contenuto",
+  "save": "Salva",
+  "submit": "Invia",
+  "gotIt": "Ho capito",
+  "deviceIncompatible": "Il tuo dispositivo non può decodificare questo formato ad alta definizione",
+  "resourceError": "Il video non può essere riprodotto al momento, riprova più tardi",
+  "networkError": "Rete instabile, controlla la connessione",
+  "videoLoadFailed": "Impossibile caricare il video",
+  "videoFootball": "Calcio",
+  "videoVolleyball": "Pallavolo",
+  "videoRugby": "Rugby",
+  "videoBaseball": "Baseball",
+  "videoBasketball": "Basket",
+  "videoBadminton": "Badminton",
+  "videoSnooker": "Snooker",
+  "videoTennis": "Tennis",
+  "languageEnglish": "Inglese",
+  "languageChinese": "Cinese",
+  "languageFrench": "Francese",
+  "languageGerman": "Tedesco",
+  "languageRussian": "Russo",
+  "languageSpanish": "Spagnolo",
+  "languageItalian": "Italiano",
+  "languageJapanese": "Giapponese",
+  "languageKorean": "Coreano"
+}
