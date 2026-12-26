@@ -18,6 +18,7 @@ class TranslationService {
     'de': 'de',
     'ru': 'ru',
     'es': 'spa',
+    'it': 'it',
     'ja': 'jp',
     'ko': 'kor',
   };

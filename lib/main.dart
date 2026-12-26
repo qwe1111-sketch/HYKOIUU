@@ -20,6 +20,7 @@ import 'package:timeago/src/messages/ru_messages.dart';
 import 'package:timeago/src/messages/fr_messages.dart';
 import 'package:timeago/src/messages/de_messages.dart';
 import 'package:timeago/src/messages/es_messages.dart';
+import 'package:timeago/src/messages/it_messages.dart';
 
 // Core
 import 'package:sport_flutter/presentation/pages/login_page.dart';
@@ -107,6 +108,7 @@ void main() async {
   timeago.setLocaleMessages('fr', FrMessages());
   timeago.setLocaleMessages('de', DeMessages());
   timeago.setLocaleMessages('es', EsMessages());
+  timeago.setLocaleMessages('it', ItMessages());
 
   // HTTP Clients
   final httpClient = http.Client();

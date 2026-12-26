@@ -218,5 +218,14 @@
   "videoBasketball": "篮球",
   "videoBadminton": "羽毛球",
   "videoSnooker": "斯诺克",
-  "videoTennis": "网球"
+  "videoTennis": "网球",
+  "languageEnglish": "英语",
+  "languageChinese": "中文",
+  "languageFrench": "法语",
+  "languageGerman": "德语",
+  "languageRussian": "俄语",
+  "languageSpanish": "西班牙语",
+  "languageItalian": "意大利语",
+  "languageJapanese": "日语",
+  "languageKorean": "韩语"
 }

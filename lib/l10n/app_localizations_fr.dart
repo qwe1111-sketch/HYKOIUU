@@ -534,4 +534,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get videoTennis => 'Tennis';
+
+  @override
+  String get languageEnglish => 'Anglais';
+
+  @override
+  String get languageChinese => 'Chinois';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageGerman => 'Allemand';
+
+  @override
+  String get languageRussian => 'Russe';
+
+  @override
+  String get languageSpanish => 'Espagnol';
+
+  @override
+  String get languageItalian => 'Italien';
+
+  @override
+  String get languageJapanese => 'Japonais';
+
+  @override
+  String get languageKorean => 'Coréen';
 }

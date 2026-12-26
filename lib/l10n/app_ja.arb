@@ -199,5 +199,14 @@
   "videoBasketball": "バスケットボール",
   "videoBadminton": "バドミントン",
   "videoSnooker": "スヌーカー",
-  "videoTennis": "テニス"
+  "videoTennis": "テニス",
+  "languageEnglish": "英語",
+  "languageChinese": "中国語",
+  "languageFrench": "フランス語",
+  "languageGerman": "ドイツ語",
+  "languageRussian": "ロシア語",
+  "languageSpanish": "スペイン語",
+  "languageItalian": "イタリア語",
+  "languageJapanese": "日本語",
+  "languageKorean": "韓国語"
 }

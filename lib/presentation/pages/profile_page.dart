@@ -18,26 +18,52 @@ import 'package:sport_flutter/presentation/widgets/invitation_code_dialog.dart';
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  static final List<Map<String, String>> _supportedLanguages = [
-    {'name': 'English', 'code': 'en'},
-    {'name': '中文', 'code': 'zh'},
-    {'name': 'Français', 'code': 'fr'},
-    {'name': 'Deutsch', 'code': 'de'},
-    {'name': 'Русский', 'code': 'ru'},
-    {'name': 'Español', 'code': 'es'},
-    {'name': '日本語', 'code': 'ja'},
-    {'name': '한국어', 'code': 'ko'},
+  static const List<String> _supportedLanguageCodes = [
+    'en',
+    'zh',
+    'fr',
+    'de',
+    'ru',
+    'es',
+    'it',
+    'ja',
+    'ko',
   ];
+
+  static String _localizedLanguageName(String code, AppLocalizations l10n) {
+    switch (code) {
+      case 'en':
+        return l10n.languageEnglish;
+      case 'zh':
+        return l10n.languageChinese;
+      case 'fr':
+        return l10n.languageFrench;
+      case 'de':
+        return l10n.languageGerman;
+      case 'ru':
+        return l10n.languageRussian;
+      case 'es':
+        return l10n.languageSpanish;
+      case 'it':
+        return l10n.languageItalian;
+      case 'ja':
+        return l10n.languageJapanese;
+      case 'ko':
+        return l10n.languageKorean;
+      default:
+        return code;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final topPadding = MediaQuery.of(context).padding.top;
     final currentLanguageCode = Localizations.localeOf(context).languageCode;
-    final currentLanguageName = _supportedLanguages.firstWhere(
-      (lang) => lang['code'] == currentLanguageCode,
-      orElse: () => _supportedLanguages.first,
-    )['name'];
+    final currentLanguageName = _localizedLanguageName(
+      currentLanguageCode,
+      l10n,
+    );
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -362,15 +388,15 @@ class ProfilePage extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   child: Column(
-                    children: _supportedLanguages.asMap().entries.map((entry) {
+                    children: _supportedLanguageCodes.asMap().entries.map((entry) {
                       final index = entry.key;
-                      final lang = entry.value;
+                      final code = entry.value;
                       return Column(
                         children: [
                           InkWell(
                             onTap: () {
                               context.read<LocaleBloc>().add(
-                                ChangeLocale(Locale(lang['code']!)),
+                                ChangeLocale(Locale(code)),
                               );
                               Navigator.of(dialogContext).pop();
                             },
@@ -379,7 +405,7 @@ class ProfilePage extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               alignment: Alignment.center,
                               child: Text(
-                                lang['name']!,
+                                _localizedLanguageName(code, l10n),
                                 style: const TextStyle(
                                   color: Color(0xFFCCFF00),
                                   fontSize: 18,
@@ -388,7 +414,7 @@ class ProfilePage extends StatelessWidget {
                               ),
                             ),
                           ),
-                          if (index < _supportedLanguages.length - 1)
+                          if (index < _supportedLanguageCodes.length - 1)
                             const Divider(
                               color: Colors.white10,
                               height: 1,

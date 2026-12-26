@@ -508,4 +508,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get videoTennis => '网球';
+
+  @override
+  String get languageEnglish => '英语';
+
+  @override
+  String get languageChinese => '中文';
+
+  @override
+  String get languageFrench => '法语';
+
+  @override
+  String get languageGerman => '德语';
+
+  @override
+  String get languageRussian => '俄语';
+
+  @override
+  String get languageSpanish => '西班牙语';
+
+  @override
+  String get languageItalian => '意大利语';
+
+  @override
+  String get languageJapanese => '日语';
+
+  @override
+  String get languageKorean => '韩语';
 }

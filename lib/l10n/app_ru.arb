@@ -218,5 +218,14 @@
   "videoBasketball": "Баскетбол",
   "videoBadminton": "Бадминтон",
   "videoSnooker": "Снукер",
-  "videoTennis": "Теннис"
+  "videoTennis": "Теннис",
+  "languageEnglish": "Английский",
+  "languageChinese": "Китайский",
+  "languageFrench": "Французский",
+  "languageGerman": "Немецкий",
+  "languageRussian": "Русский",
+  "languageSpanish": "Испанский",
+  "languageItalian": "Итальянский",
+  "languageJapanese": "Японский",
+  "languageKorean": "Корейский"
 }

@@ -514,4 +514,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get videoTennis => '테니스';
+
+  @override
+  String get languageEnglish => '영어';
+
+  @override
+  String get languageChinese => '중국어';
+
+  @override
+  String get languageFrench => '프랑스어';
+
+  @override
+  String get languageGerman => '독일어';
+
+  @override
+  String get languageRussian => '러시아어';
+
+  @override
+  String get languageSpanish => '스페인어';
+
+  @override
+  String get languageItalian => '이탈리아어';
+
+  @override
+  String get languageJapanese => '일본어';
+
+  @override
+  String get languageKorean => '한국어';
 }
