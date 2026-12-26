@@ -201,5 +201,18 @@
   "languageSpanish": "Spanisch",
   "languageItalian": "Italienisch",
   "languageJapanese": "Japanisch",
-  "languageKorean": "Koreanisch"
+  "languageKorean": "Koreanisch",
+  "noPostsYet": "Noch keine Beiträge. Sei der Erste, der einen Beitrag erstellt!",
+  "noVideosFound": "Keine Videos gefunden",
+  "error": "Fehler",
+  "retry": "Erneut versuchen",
+  "deleteAccount": "Konto löschen",
+  "deleteAccountConfirmation": "Möchtest du dein Konto wirklich löschen? Diese Aktion ist unwiderruflich und löscht alle deine Daten.",
+  "confirmDeleteAccount": "Konto löschen",
+  "defaultBio": "Diese Person ist faul und hat nichts hinterlassen.",
+  "selectCastDevice": "Cast-Gerät auswählen",
+  "noCastDevicesFound": "Keine Geräte gefunden. Stelle sicher, dass Telefon und TV mit demselben WLAN verbunden sind.",
+  "castingTo": "Wiedergabe auf {deviceName}",
+  "castFailed": "Cast fehlgeschlagen: {error}",
+  "enterPasswordHint": "Passwort eingeben"
 }

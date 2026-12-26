@@ -208,5 +208,10 @@
   "languageSpanish": "スペイン語",
   "languageItalian": "イタリア語",
   "languageJapanese": "日本語",
-  "languageKorean": "韓国語"
+  "languageKorean": "韓国語",
+  "defaultBio": "この人はずぼらで、何も残していません。",
+  "selectCastDevice": "キャストデバイスを選択",
+  "noCastDevicesFound": "デバイスが見つかりません。スマートフォンとテレビが同じWi-Fiに接続されていることを確認してください。",
+  "castingTo": "{deviceName} にキャスト中",
+  "castFailed": "キャストに失敗しました: {error}"
 }

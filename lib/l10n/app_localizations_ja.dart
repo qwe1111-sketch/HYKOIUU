@@ -408,23 +408,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get confirmDeleteAccount => '削除する';
 
   @override
-  String get defaultBio => 'This person is lazy and hasn\'t left anything.';
+  String get defaultBio => 'この人はずぼらで、何も残していません。';
 
   @override
-  String get selectCastDevice => 'Select Cast Device';
+  String get selectCastDevice => 'キャストデバイスを選択';
 
   @override
   String get noCastDevicesFound =>
-      'No devices found, please ensure phone and TV are on the same Wi-Fi';
+      'デバイスが見つかりません。スマートフォンとテレビが同じWi-Fiに接続されていることを確認してください。';
 
   @override
   String castingTo(String deviceName) {
-    return 'Casting to $deviceName';
+    return '$deviceName にキャスト中';
   }
 
   @override
   String castFailed(String error) {
-    return 'Cast failed: $error';
+    return 'キャストに失敗しました: $error';
   }
 
   @override

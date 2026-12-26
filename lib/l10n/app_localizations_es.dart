@@ -401,45 +401,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get videoLoadError => 'No se pudo cargar el video';
 
   @override
-  String get noPostsYet => 'No posts yet. Be the first to post!';
+  String get noPostsYet =>
+      'Aún no hay publicaciones. ¡Sé el primero en publicar!';
 
   @override
-  String get noVideosFound => 'No videos found';
+  String get noVideosFound => 'No se encontraron videos';
 
   @override
   String get error => 'Error';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Reintentar';
 
   @override
-  String get deleteAccount => 'Delete Account';
+  String get deleteAccount => 'Eliminar cuenta';
 
   @override
   String get deleteAccountConfirmation =>
-      'Are you sure you want to delete your account? This action is irreversible and will delete all your data.';
+      '¿Seguro que quieres eliminar tu cuenta? Esta acción es irreversible y eliminará todos tus datos.';
 
   @override
-  String get confirmDeleteAccount => 'Delete Account';
+  String get confirmDeleteAccount => 'Eliminar cuenta';
 
   @override
-  String get defaultBio => 'This person is lazy and hasn\'t left anything.';
+  String get defaultBio => 'Esta persona es perezosa y no ha dejado nada.';
 
   @override
-  String get selectCastDevice => 'Select Cast Device';
+  String get selectCastDevice => 'Seleccionar dispositivo de transmisión';
 
   @override
   String get noCastDevicesFound =>
-      'No devices found, please ensure phone and TV are on the same Wi-Fi';
+      'No se encontraron dispositivos. Asegúrate de que el teléfono y la TV estén en la misma red Wi-Fi.';
 
   @override
   String castingTo(String deviceName) {
-    return 'Casting to $deviceName';
+    return 'Transmitiendo a $deviceName';
   }
 
   @override
   String castFailed(String error) {
-    return 'Cast failed: $error';
+    return 'Error al transmitir: $error';
   }
 
   @override

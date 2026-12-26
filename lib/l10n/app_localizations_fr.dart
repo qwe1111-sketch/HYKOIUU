@@ -401,45 +401,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get videoLoadError => 'Impossible de charger la vidéo';
 
   @override
-  String get noPostsYet => 'No posts yet. Be the first to post!';
+  String get noPostsYet =>
+      'Aucune publication pour le moment. Soyez le premier à publier !';
 
   @override
-  String get noVideosFound => 'No videos found';
+  String get noVideosFound => 'Aucune vidéo trouvée';
 
   @override
-  String get error => 'Error';
+  String get error => 'Erreur';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Réessayer';
 
   @override
-  String get deleteAccount => 'Delete Account';
+  String get deleteAccount => 'Supprimer le compte';
 
   @override
   String get deleteAccountConfirmation =>
-      'Are you sure you want to delete your account? This action is irreversible and will delete all your data.';
+      'Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible et supprimera toutes vos données.';
 
   @override
-  String get confirmDeleteAccount => 'Delete Account';
+  String get confirmDeleteAccount => 'Supprimer le compte';
 
   @override
-  String get defaultBio => 'This person is lazy and hasn\'t left anything.';
+  String get defaultBio => 'Cette personne est paresseuse et n\'a rien laissé.';
 
   @override
-  String get selectCastDevice => 'Select Cast Device';
+  String get selectCastDevice => 'Sélectionner un appareil de diffusion';
 
   @override
   String get noCastDevicesFound =>
-      'No devices found, please ensure phone and TV are on the same Wi-Fi';
+      'Aucun appareil trouvé. Assurez-vous que le téléphone et la TV sont sur le même réseau Wi-Fi.';
 
   @override
   String castingTo(String deviceName) {
-    return 'Casting to $deviceName';
+    return 'Diffusion vers $deviceName';
   }
 
   @override
   String castFailed(String error) {
-    return 'Cast failed: $error';
+    return 'Échec de la diffusion : $error';
   }
 
   @override
@@ -462,7 +463,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get enterCodeHint => 'Entrez le code de vérification';
 
   @override
-  String get enterPasswordHint => 'Enter the Password';
+  String get enterPasswordHint => 'Saisissez le mot de passe';
 
   @override
   String get enterInvitationCodeHint =>

@@ -201,5 +201,17 @@
   "languageSpanish": "Español",
   "languageItalian": "Italiano",
   "languageJapanese": "Japonés",
-  "languageKorean": "Coreano"
+  "languageKorean": "Coreano",
+  "noPostsYet": "Aún no hay publicaciones. ¡Sé el primero en publicar!",
+  "noVideosFound": "No se encontraron videos",
+  "error": "Error",
+  "retry": "Reintentar",
+  "deleteAccount": "Eliminar cuenta",
+  "deleteAccountConfirmation": "¿Seguro que quieres eliminar tu cuenta? Esta acción es irreversible y eliminará todos tus datos.",
+  "confirmDeleteAccount": "Eliminar cuenta",
+  "defaultBio": "Esta persona es perezosa y no ha dejado nada.",
+  "selectCastDevice": "Seleccionar dispositivo de transmisión",
+  "noCastDevicesFound": "No se encontraron dispositivos. Asegúrate de que el teléfono y la TV estén en la misma red Wi-Fi.",
+  "castingTo": "Transmitiendo a {deviceName}",
+  "castFailed": "Error al transmitir: {error}"
 }

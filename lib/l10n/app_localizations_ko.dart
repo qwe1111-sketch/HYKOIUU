@@ -390,42 +390,42 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noPostsYet => '아직 게시물이 없습니다. 첫 번째 게시물을 작성해보세요!';
 
   @override
-  String get noVideosFound => 'No videos found';
+  String get noVideosFound => '비디오를 찾을 수 없습니다';
 
   @override
-  String get error => 'Error';
+  String get error => '오류';
 
   @override
-  String get retry => 'Retry';
+  String get retry => '다시 시도';
 
   @override
-  String get deleteAccount => 'Delete Account';
+  String get deleteAccount => '계정 삭제';
 
   @override
   String get deleteAccountConfirmation =>
-      'Are you sure you want to delete your account? This action is irreversible and will delete all your data.';
+      '정말로 계정을 삭제하시겠습니까? 이 작업은 되돌릴 수 없으며 모든 데이터가 삭제됩니다.';
 
   @override
-  String get confirmDeleteAccount => 'Delete Account';
+  String get confirmDeleteAccount => '계정 삭제';
 
   @override
-  String get defaultBio => 'This person is lazy and hasn\'t left anything.';
+  String get defaultBio => '이 사람은 게을러서 아무것도 남기지 않았습니다.';
 
   @override
-  String get selectCastDevice => 'Select Cast Device';
+  String get selectCastDevice => '캐스트 기기 선택';
 
   @override
   String get noCastDevicesFound =>
-      'No devices found, please ensure phone and TV are on the same Wi-Fi';
+      '기기를 찾을 수 없습니다. 휴대폰과 TV가 같은 Wi-Fi에 연결되어 있는지 확인하세요.';
 
   @override
   String castingTo(String deviceName) {
-    return 'Casting to $deviceName';
+    return '$deviceName(으)로 캐스팅 중';
   }
 
   @override
   String castFailed(String error) {
-    return 'Cast failed: $error';
+    return '캐스트 실패: $error';
   }
 
   @override
