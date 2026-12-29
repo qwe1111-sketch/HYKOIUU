@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.io.File
 import java.io.FileInputStream
 
 plugins {
@@ -7,14 +8,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// 本地读取 android/app/key.properties；Codemagic 自动生成在 android/key.properties
 val keyProperties = Properties()
-val keyPropertiesFile = project.file("key.properties")
-if (keyPropertiesFile.exists()) {
+val keyPropertiesFile = listOf(
+    project.file("key.properties"),
+    rootProject.file("key.properties")
+).firstOrNull { it.exists() }
+if (keyPropertiesFile != null) {
     keyProperties.load(FileInputStream(keyPropertiesFile))
 }
 
 android {
-    namespace = "com.example.sport_flutter"
+    namespace = "com.hykoiuu.sport"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -29,17 +34,24 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keyPropertiesFile.exists()) {
+            if (keyPropertiesFile != null) {
                 keyAlias = keyProperties["keyAlias"] as String
                 keyPassword = keyProperties["keyPassword"] as String
-                storeFile = file(keyProperties["storeFile"] as String)
+                // storeFile 支持绝对路径（CI 注入）或相对于 key.properties 的相对路径
+                val storePath = keyProperties["storeFile"] as String
+                val storeCandidate = File(storePath)
+                storeFile = if (storeCandidate.isAbsolute) {
+                    storeCandidate
+                } else {
+                    keyPropertiesFile.parentFile.resolve(storePath)
+                }
                 storePassword = keyProperties["storePassword"] as String
             }
         }
     }
 
     defaultConfig {
-        applicationId = "com.example.sport_flutter"
+        applicationId = "com.hykoiuu.sport"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -51,7 +63,7 @@ android {
     buildTypes {
         release {
             // 如果不存在正式签名文件，则暂时使用 debug 签名以便成功打包 APK
-            signingConfig = if (keyPropertiesFile.exists()) {
+            signingConfig = if (keyPropertiesFile != null) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
