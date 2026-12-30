@@ -64,6 +64,7 @@ import 'package:sport_flutter/domain/usecases/like_post_comment.dart';
 import 'package:sport_flutter/domain/usecases/dislike_post_comment.dart';
 import 'package:sport_flutter/domain/usecases/delete_post_comment.dart';
 import 'package:sport_flutter/domain/usecases/get_recommended_videos.dart';
+import 'package:sport_flutter/domain/usecases/has_active_invitation_code.dart';
 
 // DI - Services
 import 'package:sport_flutter/services/oss_upload_service.dart';
@@ -151,6 +152,7 @@ void main() async {
   final updateUserProfileUseCase = UpdateUserProfile(authRepository);
   final deleteAccountUseCase = DeleteAccount(authRepository);
   final checkUsernameUseCase = CheckUsername(authRepository);
+  final hasActiveInvitationCodeUseCase = HasActiveInvitationCode(authRepository);
   final getVideosUseCase = GetVideos(videoRepository);
   final getVideoByIdUseCase = GetVideoById(videoRepository);
   final favoriteVideoUseCase = FavoriteVideo(videoRepository);
@@ -219,6 +221,7 @@ void main() async {
               updateUserProfileUseCase: updateUserProfileUseCase,
               deleteAccountUseCase: deleteAccountUseCase,
               checkUsernameUseCase: checkUsernameUseCase,
+              hasActiveInvitationCodeUseCase: hasActiveInvitationCodeUseCase,
             )..add(AppStarted()), // Dispatch event on creation
           ),
           BlocProvider(

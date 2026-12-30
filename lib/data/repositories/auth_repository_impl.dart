@@ -96,4 +96,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> applyInvitationCode(String invitationCode) {
     return remoteDataSource.applyInvitationCode(invitationCode);
   }
+
+  @override
+  Future<bool> hasActiveInvitationCode() {
+    return remoteDataSource.hasActiveInvitationCode();
+  }
 }

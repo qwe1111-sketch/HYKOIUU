@@ -15,8 +15,35 @@ import 'package:sport_flutter/presentation/pages/reset_password_page.dart';
 import 'package:sport_flutter/l10n/app_localizations.dart';
 import 'package:sport_flutter/presentation/widgets/invitation_code_dialog.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  bool _hasActiveInvitationCode = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadInvitationCodeStatus();
+  }
+
+  Future<void> _loadInvitationCodeStatus() async {
+    try {
+      final hasActive = await context
+          .read<AuthBloc>()
+          .hasActiveInvitationCodeUseCase
+          .call();
+      if (!mounted) return;
+      setState(() => _hasActiveInvitationCode = hasActive);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _hasActiveInvitationCode = false);
+    }
+  }
 
   static const List<String> _supportedLanguageCodes = [
     'en',
@@ -162,12 +189,12 @@ class ProfilePage extends StatelessWidget {
                         ),
                       ]),
                       _buildGroup([
-                        // 按类型分别输入邀请码：入口始终保留
-                        _buildCustomTile(
-                          l10n.invitationCode,
-                          'assets/images/profile/invitationcode.svg',
-                          () => _showInvitationCodeDialog(context, l10n),
-                        ),
+                        if (_hasActiveInvitationCode)
+                          _buildCustomTile(
+                            l10n.invitationCode,
+                            'assets/images/profile/invitationcode.svg',
+                            () => _showInvitationCodeDialog(context, l10n),
+                          ),
                         _buildCustomTile(
                           l10n.language,
                           'assets/images/profile/language.svg',

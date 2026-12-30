@@ -6,6 +6,7 @@ import 'package:sport_flutter/domain/usecases/delete_account.dart';
 import 'package:sport_flutter/domain/usecases/forgot_password_reset.dart';
 import 'package:sport_flutter/domain/usecases/forgot_password_send_code.dart';
 import 'package:sport_flutter/domain/usecases/get_user_profile.dart';
+import 'package:sport_flutter/domain/usecases/has_active_invitation_code.dart';
 import 'package:sport_flutter/domain/usecases/login.dart';
 import 'package:sport_flutter/domain/usecases/register.dart';
 import 'package:sport_flutter/domain/usecases/reset_password.dart';
@@ -176,6 +177,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final UpdateUserProfile updateUserProfileUseCase;
   final DeleteAccount deleteAccountUseCase;
   final CheckUsername checkUsernameUseCase;
+  final HasActiveInvitationCode hasActiveInvitationCodeUseCase;
 
   bool _isCodeSentForRegistration = false;
 
@@ -191,6 +193,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this.updateUserProfileUseCase,
     required this.deleteAccountUseCase,
     required this.checkUsernameUseCase,
+    required this.hasActiveInvitationCodeUseCase,
   }) : super(AuthInitial()) {
     on<AppStarted>(_onAppStarted);
     on<SendCodeEvent>(_onSendCode);

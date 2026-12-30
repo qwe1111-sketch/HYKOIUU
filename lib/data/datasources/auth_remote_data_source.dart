@@ -32,6 +32,7 @@ abstract class AuthRemoteDataSource {
   Future<void> deleteAccount();
   Future<bool> checkUsername(String username);
   Future<void> applyInvitationCode(String invitationCode);
+  Future<bool> hasActiveInvitationCode();
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -262,5 +263,17 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     if (response.statusCode != 200) {
       throw _handleError(response);
     }
+  }
+
+  @override
+  Future<bool> hasActiveInvitationCode() async {
+    final response = await client.get(
+      Uri.parse('$_baseUrl/invitation-code/status'),
+    );
+    if (response.statusCode == 200) {
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      return data['hasActiveInvitationCode'] == true;
+    }
+    return false;
   }
 }

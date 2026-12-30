@@ -26,6 +26,7 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _obscurePassword = true;
   bool _isAgreementChecked = false;
   bool _isCodeSent = false;
+  bool _hasActiveInvitationCode = false;
   Timer? _timer;
   int _countdown = 60;
 
@@ -38,6 +39,21 @@ class _RegisterPageState extends State<RegisterPage> {
   void initState() {
     super.initState();
     _usernameFocusNode.addListener(_onUsernameFocusChanged);
+    _loadInvitationCodeStatus();
+  }
+
+  Future<void> _loadInvitationCodeStatus() async {
+    try {
+      final hasActive = await context
+          .read<AuthBloc>()
+          .hasActiveInvitationCodeUseCase
+          .call();
+      if (!mounted) return;
+      setState(() => _hasActiveInvitationCode = hasActive);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _hasActiveInvitationCode = false);
+    }
   }
 
   @override
@@ -440,19 +456,21 @@ class _RegisterPageState extends State<RegisterPage> {
                                   ? l10n.enterVerificationCode
                                   : null,
                             ),
-                            const SizedBox(height: 24),
-                            _buildLabel(l10n.invitationCode),
-                            const SizedBox(height: 12),
-                            _buildTextField(
-                              controller: _invitationCodeController,
-                              hintText: l10n.enterInvitationCodeHint,
-                              prefixIconPath:
-                                  'assets/images/login/invitationcode.svg',
-                              validator: (value) {
-                                // 邀请码可选：不填直接跳过，填了后端会校验
-                                return null;
-                              },
-                            ),
+                            if (_hasActiveInvitationCode) ...[
+                              const SizedBox(height: 24),
+                              _buildLabel(l10n.invitationCode),
+                              const SizedBox(height: 12),
+                              _buildTextField(
+                                controller: _invitationCodeController,
+                                hintText: l10n.enterInvitationCodeHint,
+                                prefixIconPath:
+                                    'assets/images/login/invitationcode.svg',
+                                validator: (value) {
+                                  // 邀请码可选：不填直接跳过，填了后端会校验
+                                  return null;
+                                },
+                              ),
+                            ],
                             const SizedBox(height: 24),
                             Row(
                               children: [
