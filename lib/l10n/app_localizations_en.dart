@@ -369,6 +369,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invitation code applied! All video types are now unlocked.';
 
   @override
+  String get invitationCodeAppliedForType =>
+      'Invitation code applied! This video type is now unlocked.';
+
+  @override
+  String get invitationCodeAlreadyUsed =>
+      'You already have access to this video type';
+
+  @override
   String get usernameAlreadyExists => 'Username already exists';
 
   @override

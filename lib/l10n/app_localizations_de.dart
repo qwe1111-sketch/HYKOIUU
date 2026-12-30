@@ -375,6 +375,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einladungscode angewendet! Alle Videotypen sind freigeschaltet.';
 
   @override
+  String get invitationCodeAppliedForType =>
+      'Einladungscode angewendet! Dieser Videotyp ist jetzt freigeschaltet.';
+
+  @override
+  String get invitationCodeAlreadyUsed =>
+      'Sie haben bereits Zugriff auf diesen Videotyp';
+
+  @override
   String get usernameAlreadyExists => 'Benutzername bereits vergeben';
 
   @override

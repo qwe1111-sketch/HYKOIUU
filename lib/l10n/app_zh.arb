@@ -157,6 +157,8 @@
   "invitationCodeTooltip": "如果您已购买其他产品，请输入产品包装上的激活码以查看其教学视频。",
   "invitationCodeRequired": "邀请码不能为空",
   "invitationCodeApplied": "邀请码验证成功，已解锁全部类型视频",
+  "invitationCodeAppliedForType": "邀请码验证成功，已解锁该类型视频",
+  "invitationCodeAlreadyUsed": "您已拥有该类型权限，无需重复输入",
   "usernameAlreadyExists": "用户名已存在",
   "usernameLengthError": "用户名长度需为2-20个字符",
   "usernameInvalidChars": "用户名只能包含字母、数字、下划线或中文",

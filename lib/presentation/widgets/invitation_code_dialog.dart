@@ -39,6 +39,9 @@ class _InvitationCodeDialogState extends State<InvitationCodeDialog> {
     }
     if (raw == 'incorrectInvitationCode') return l10n.incorrectInvitationCode;
     if (raw == 'invitationCodeRequired') return l10n.invitationCodeRequired;
+    if (raw == 'invitationCodeAlreadyUsed') {
+      return l10n.invitationCodeAlreadyUsed;
+    }
     return raw;
   }
 

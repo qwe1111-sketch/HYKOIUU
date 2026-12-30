@@ -377,6 +377,14 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Código de invitación aplicado! Todos los tipos de videos están desbloqueados.';
 
   @override
+  String get invitationCodeAppliedForType =>
+      '¡Código de invitación aplicado! Este tipo de video está desbloqueado.';
+
+  @override
+  String get invitationCodeAlreadyUsed =>
+      'Ya tienes acceso a este tipo de video';
+
+  @override
   String get usernameAlreadyExists => 'El nombre de usuario ya existe';
 
   @override

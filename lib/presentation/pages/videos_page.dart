@@ -59,27 +59,36 @@ class _VideosPageState extends State<VideosPage> {
     try {
       final videoRepository = RepositoryProvider.of<VideoRepository>(context);
       final types = await videoRepository.getVideoTypes();
-      if (mounted) {
-        setState(() {
-          _videoTypes = types;
-          // Auto-select default type if available
-          if (types.isNotEmpty && _selectedTypeId == null) {
-            final defaultType = types.firstWhere(
-              (t) => t['is_default'] == 1 || t['is_default'] == true,
-              orElse: () => types.first,
-            );
-            _selectedTypeId = defaultType['id'] as int;
+      if (!mounted) return;
+      setState(() {
+        _videoTypes = types;
+        // 自动选择首个可访问的类型：优先无需邀请码的默认类型，其次已开通权限的类型
+        if (types.isNotEmpty && _selectedTypeId == null) {
+          dynamic selected;
+          for (final t in types) {
+            if (t is! Map) continue;
+            final typeMap = Map<String, dynamic>.from(t);
+            if (!_typeHasPermission(typeMap)) continue;
+            if (typeMap['is_default'] == 1 || typeMap['is_default'] == true) {
+              selected = typeMap;
+              break;
+            }
+            selected ??= typeMap;
           }
-        });
-        // Load videos with selected type
-        if (_selectedTypeId != null) {
-          _currentBloc.add(
-            FetchVideos(
-              Difficulty.values[_selectedDifficultyIndex],
-              typeId: _selectedTypeId,
-            ),
-          );
-          // Also load recommended videos with selected type
+          selected ??= types.first;
+          _selectedTypeId = selected['id'] as int;
+        }
+      });
+      // Load videos with selected type
+      if (_selectedTypeId != null) {
+        _currentBloc.add(
+          FetchVideos(
+            Difficulty.values[_selectedDifficultyIndex],
+            typeId: _selectedTypeId,
+          ),
+        );
+        // Also load recommended videos with selected type
+        if (mounted) {
           context.read<RecommendedVideoBloc>().add(
             FetchRecommendedVideos(typeId: _selectedTypeId, isRefresh: true),
           );
@@ -90,14 +99,80 @@ class _VideosPageState extends State<VideosPage> {
     }
   }
 
-  Future<void> _onTypeSelected(int? typeId, {bool isDefault = false}) async {
+  // 仅刷新类型列表及权限状态
+  Future<void> _refreshVideoTypes() async {
+    try {
+      final videoRepository = RepositoryProvider.of<VideoRepository>(context);
+      final types = await videoRepository.getVideoTypes();
+      if (mounted) {
+        setState(() {
+          _videoTypes = types;
+        });
+      }
+    } catch (_) {}
+  }
+
+  Map<String, dynamic>? _findTypeById(int typeId) {
+    for (final t in _videoTypes) {
+      if (t is Map && t['id'] == typeId) {
+        return Map<String, dynamic>.from(t);
+      }
+    }
+    return null;
+  }
+
+  bool _isTruthy(dynamic value) =>
+      value == true || value == 1 || value == '1' || value == 'true';
+
+  // 该类型是否需要邀请码验证
+  bool _typeRequiresInvitation(Map<String, dynamic>? type) {
+    if (type == null) return false;
+    final raw = type['requires_invitation_code'];
+    if (raw != null) return _isTruthy(raw);
+    // 兼容旧接口：is_default=0 视为需要邀请码
+    return !_isTruthy(type['is_default']);
+  }
+
+  // 当前用户是否已拥有该类型的访问权限
+  bool _typeHasPermission(Map<String, dynamic>? type) {
+    if (type == null) return false;
+    final raw = type['has_permission'];
+    if (raw != null) return _isTruthy(raw);
+    // 兼容旧接口
+    final state = context.read<AuthBloc>().state;
+    return state is AuthAuthenticated && state.user.usedInvitationCode;
+  }
+
+  Future<void> _onTypeSelected(int? typeId) async {
     Navigator.of(context).pop(); // Close drawer
     if (typeId == null) return; // Don't allow null selection
 
-    // 非默认类型需要先输入邀请码
-    if (!isDefault && !_hasInvitationCode()) {
-      final applied = await _showInvitationCodeDialog();
-      if (!applied || !mounted) return;
+    var type = _findTypeById(typeId);
+
+    // 需要邀请码验证但当前用户无权限：按类型输入邀请码
+    if (type != null &&
+        _typeRequiresInvitation(type) &&
+        !_typeHasPermission(type)) {
+      // 先刷新类型权限，避免在其他页面补填后本地状态过期
+      await _refreshVideoTypes();
+      if (!mounted) return;
+      type = _findTypeById(typeId);
+
+      if (type != null &&
+          _typeRequiresInvitation(type) &&
+          !_typeHasPermission(type)) {
+        final applied = await _showInvitationCodeDialog();
+        if (!applied || !mounted) return;
+        // 邀请码验证成功后刷新类型列表，获取该类型最新的 has_permission
+        await _refreshVideoTypes();
+        if (!mounted) return;
+        final updatedType = _findTypeById(typeId);
+        if (updatedType != null &&
+            _typeRequiresInvitation(updatedType) &&
+            !_typeHasPermission(updatedType)) {
+          return;
+        }
+      }
     }
 
     setState(() {
@@ -112,21 +187,12 @@ class _VideosPageState extends State<VideosPage> {
     );
   }
 
-  bool _hasInvitationCode() {
-    final state = context.read<AuthBloc>().state;
-    return state is AuthAuthenticated && state.user.usedInvitationCode;
-  }
-
   Future<bool> _showInvitationCodeDialog() async {
     final l10n = AppLocalizations.of(context)!;
     final result = await showDialog<bool>(
       context: context,
       builder: (_) => InvitationCodeDialog(l10n: l10n),
     );
-    if (result == true && mounted) {
-      // 刷新用户信息，使 usedInvitationCode 变为 true
-      context.read<AuthBloc>().add(AppStarted());
-    }
     return result == true;
   }
 
@@ -379,14 +445,18 @@ class _VideosPageState extends State<VideosPage> {
                     final int typeId = type['id'] as int;
                     final String typeName =
                         type['name'] as String? ?? 'Unknown';
-                    final bool isDefault =
-                        type['is_default'] == 1 || type['is_default'] == true;
+                    final typeMap = type is Map
+                        ? Map<String, dynamic>.from(type)
+                        : <String, dynamic>{};
+                    final bool isLocked =
+                        _typeRequiresInvitation(typeMap) &&
+                        !_typeHasPermission(typeMap);
                     return _buildTypeDrawerItem(
                       label: _getTranslatedTypeName(typeName, l10n),
                       iconPath: _getTypeIcon(typeName),
                       isSelected: _selectedTypeId == typeId,
-                      onTap: () =>
-                          _onTypeSelected(typeId, isDefault: isDefault),
+                      isLocked: isLocked,
+                      onTap: () => _onTypeSelected(typeId),
                     );
                   },
                 ),
@@ -469,6 +539,7 @@ class _VideosPageState extends State<VideosPage> {
     required String label,
     required String? iconPath,
     required bool isSelected,
+    bool isLocked = false,
     required VoidCallback onTap,
   }) {
     return Padding(
@@ -538,6 +609,12 @@ class _VideosPageState extends State<VideosPage> {
                     ),
                   ),
                 ),
+                if (isLocked)
+                  Icon(
+                    Icons.lock_outline,
+                    color: Colors.white.withOpacity(0.4),
+                    size: 18,
+                  ),
                 if (isSelected)
                   Icon(Icons.check, color: const Color(0xFFCCFF00), size: 20),
               ],

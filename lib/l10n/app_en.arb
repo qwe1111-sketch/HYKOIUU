@@ -157,6 +157,8 @@
   "invitationCodeTooltip": "If you have purchased other products, enter the activation code on the product package to view their tutorial videos.",
   "invitationCodeRequired": "Please enter the invitation code",
   "invitationCodeApplied": "Invitation code applied! All video types are now unlocked.",
+  "invitationCodeAppliedForType": "Invitation code applied! This video type is now unlocked.",
+  "invitationCodeAlreadyUsed": "You already have access to this video type",
   "usernameAlreadyExists": "Username already exists",
   "usernameLengthError": "Username must be 2-20 characters",
   "usernameInvalidChars": "Username can only contain letters, numbers, underscores, or Chinese",

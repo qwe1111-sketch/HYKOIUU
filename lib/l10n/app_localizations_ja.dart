@@ -365,6 +365,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get invitationCodeApplied => '招待コードが適用されました。すべての動画タイプが解放されました';
 
   @override
+  String get invitationCodeAppliedForType => '招待コードが適用されました。この動画タイプが解放されました';
+
+  @override
+  String get invitationCodeAlreadyUsed => 'この動画タイプにはすでにアクセス権があります';
+
+  @override
   String get usernameAlreadyExists => 'ユーザー名はすでに存在します';
 
   @override

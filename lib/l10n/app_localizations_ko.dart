@@ -366,6 +366,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get invitationCodeApplied => '초대 코드가 적용되었습니다. 모든 영상 유형이 잠금 해제되었습니다';
 
   @override
+  String get invitationCodeAppliedForType =>
+      '초대 코드가 적용되었습니다. 이 영상 유형이 잠금 해제되었습니다';
+
+  @override
+  String get invitationCodeAlreadyUsed => '이미 이 영상 유형에 대한 접근 권한이 있습니다';
+
+  @override
   String get usernameAlreadyExists => '사용자 이름이 이미 존재합니다';
 
   @override

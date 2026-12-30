@@ -162,12 +162,12 @@ class ProfilePage extends StatelessWidget {
                         ),
                       ]),
                       _buildGroup([
-                        if (!user.usedInvitationCode)
-                          _buildCustomTile(
-                            l10n.invitationCode,
-                            'assets/images/profile/invitationcode.svg',
-                            () => _showInvitationCodeDialog(context, l10n),
-                          ),
+                        // 按类型分别输入邀请码：入口始终保留
+                        _buildCustomTile(
+                          l10n.invitationCode,
+                          'assets/images/profile/invitationcode.svg',
+                          () => _showInvitationCodeDialog(context, l10n),
+                        ),
                         _buildCustomTile(
                           l10n.language,
                           'assets/images/profile/language.svg',
@@ -446,11 +446,11 @@ class ProfilePage extends StatelessWidget {
     if (result == true && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.invitationCodeApplied),
+          content: Text(l10n.invitationCodeAppliedForType),
           backgroundColor: const Color(0xFF1C1C1E),
         ),
       );
-      // 重新拉取用户资料，usedInvitationCode 变为 true 后入口自动消失
+      // 重新拉取用户资料，刷新邀请码使用标记
       context.read<AuthBloc>().add(AppStarted());
     }
   }

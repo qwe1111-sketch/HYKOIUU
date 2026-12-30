@@ -157,6 +157,8 @@
   "invitationCodeTooltip": "Si ha comprado otros productos, ingrese el código de activación en el empaque del producto para ver sus videos tutoriales.",
   "invitationCodeRequired": "Por favor ingrese el código de invitación",
   "invitationCodeApplied": "¡Código de invitación aplicado! Todos los tipos de videos están desbloqueados.",
+  "invitationCodeAppliedForType": "¡Código de invitación aplicado! Este tipo de video está desbloqueado.",
+  "invitationCodeAlreadyUsed": "Ya tienes acceso a este tipo de video",
   "usernameAlreadyExists": "El nombre de usuario ya existe",
   "usernameLengthError": "El nombre de usuario debe tener de 2 a 20 caracteres",
   "usernameInvalidChars": "El nombre de usuario solo puede contener letras, números, guiones bajos o chino",

@@ -676,6 +676,18 @@ abstract class AppLocalizations {
   /// **'Invitation code applied! All video types are now unlocked.'**
   String get invitationCodeApplied;
 
+  /// No description provided for @invitationCodeAppliedForType.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code applied! This video type is now unlocked.'**
+  String get invitationCodeAppliedForType;
+
+  /// No description provided for @invitationCodeAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have access to this video type'**
+  String get invitationCodeAlreadyUsed;
+
   /// No description provided for @usernameAlreadyExists.
   ///
   /// In en, this message translates to:

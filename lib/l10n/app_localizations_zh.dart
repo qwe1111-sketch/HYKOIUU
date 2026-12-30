@@ -362,6 +362,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get invitationCodeApplied => '邀请码验证成功，已解锁全部类型视频';
 
   @override
+  String get invitationCodeAppliedForType => '邀请码验证成功，已解锁该类型视频';
+
+  @override
+  String get invitationCodeAlreadyUsed => '您已拥有该类型权限，无需重复输入';
+
+  @override
   String get usernameAlreadyExists => '用户名已存在';
 
   @override

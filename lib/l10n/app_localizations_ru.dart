@@ -389,6 +389,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пригласительный код применён! Все типы видео разблокированы.';
 
   @override
+  String get invitationCodeAppliedForType =>
+      'Пригласительный код применён! Этот тип видео разблокирован.';
+
+  @override
+  String get invitationCodeAlreadyUsed =>
+      'У вас уже есть доступ к этому типу видео';
+
+  @override
   String get usernameAlreadyExists => 'Имя пользователя уже существует';
 
   @override
